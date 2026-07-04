@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "systemConfig": {
+      "title": "System Configuration",
+      "description": "Stores system configuration, such as the master password.",
+      "type": "object",
+      "properties": {
+        "masterPassword": {
+          "type": "string",
+          "description": "The current master password for system authentication."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the password was last updated."
+        }
+      },
+      "required": ["masterPassword", "updatedAt"]
+    },
+    "verificationCodes": {
+      "title": "Verification Codes",
+      "description": "Stores OTP verification codes used for password reset.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "The email address the code was sent to."
+        },
+        "code": {
+          "type": "string",
+          "description": "The 4-digit verification code."
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the code expires."
+        },
+        "isUsed": {
+          "type": "boolean",
+          "description": "Whether this code has already been used."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the code was created."
+        }
+      },
+      "required": ["email", "code", "expiresAt", "isUsed", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/system_config/{docId}": {
+      "schema": "systemConfig",
+      "description": "Collection storing master credentials and system configuration."
+    },
+    "/verification_codes/{codeId}": {
+      "schema": "verificationCodes",
+      "description": "Collection storing temporary OTP codes for validation."
+    }
+  }
+}

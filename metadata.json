@@ -1,0 +1,6 @@
+{
+  "name": "Cricket Live Scoring System",
+  "description": "A comprehensive, professional cricket match live scoring system featuring full innings detail, batsman/bowler statistics, undo, commentary, and match summary scorecards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
